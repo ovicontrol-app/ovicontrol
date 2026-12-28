@@ -138,7 +138,7 @@ const P = {
     return cab('Ajustes', H(ses.nombre) + ', administrador', 1) + `<main><div class="caja" id="sincr">${sincTxt()}</div><button class="b s" data-a="sinc">Sincronizar ahora</button>
     <h2>Recordatorios, en días</h2>${c('gestacion', 'Duración de la preñez', 'Lo normal es 150')}${c('vacuna', 'Vacuna antes del parto', 'Días antes de parir. Confírmalo con el veterinario')}${c('lugar', 'Preparar el lugar', 'Días antes de parir')}${c('arete', 'Aretar a las crías', 'Días de nacidas')}<div class="r2">${c('destMin', 'Destete, desde', 'Días de nacidas')}${c('destMax', 'Destete, hasta', 'Después sale en rojo')}</div>
     <h2>Ficha para el comprador</h2><label class="o"><input type="radio" name="comp" value="siempre" ${a.comprador === 'siempre' ? 'checked' : ''}><span><b>Mostrar siempre las enfermedades</b></span></label><label class="o"><input type="radio" name="comp" value="preguntar" ${a.comprador !== 'siempre' ? 'checked' : ''}><span><b>Decidirlo en cada venta</b></span></label><button class="b" data-a="guardaaj">Guardar ajustes</button>
-    <h2>Mi cuenta</h2><button class="b s" data-a="clave">Cambiar mi clave</button><button class="b x" data-a="salir">Cerrar sesión</button><p class="nota">OviControl 1.0</p></main>` + nav('inicio');
+    <h2>Mi cuenta</h2><button class="b s" data-a="clave">Cambiar mi clave</button><button class="b x" data-a="salir">Cerrar sesión</button><p class="nota">OviControl 1.1</p></main>` + nav('inicio');
   }
 };
 const filaAct = (x, antes) => { const n = typeof antes === 'string' && x.c > antes && x.por !== ses.nombre, e = x.an ? 'button' : 'div'; return `<${e} ${x.an ? `data-an="${H(x.an)}"` : ''}><span><b>${H(x.t)}</b>${n ? ' <span class="verde" style="font-weight:600">Nuevo</span>' : ''}<span class="d">${H(x.por || '')}, ${H(hora(x.c))}</span></span></${e}>`; };
@@ -317,8 +317,15 @@ function pinta() {
 }
 /** Llegaron datos de la otra persona: se repinta sin estorbar a quien está escribiendo. */
 function alLlegar() { if (V.v === 'form' || $('dlg').open || /INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName) || V.v === 'ajustes') { faltaPintar = true; return; } const y = scrollY; pinta(); scrollTo(0, y); }
+const OJO = 'M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z';
+const cclave = at => `<span class="ojo"><input type="password" autocapitalize="none" autocorrect="off" spellcheck="false" ${at}><button type="button" data-ojo aria-label="Mostrar clave" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${OJO}"/><path class="raya" d="M4 4l16 16"/></svg></button></span>`;
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-ojo]'); if (!b) return; e.preventDefault();
+  const i = b.previousElementSibling, ver = i.type === 'password', p = i.selectionStart; i.type = ver ? 'text' : 'password';
+  b.setAttribute('aria-pressed', ver); b.setAttribute('aria-label', ver ? 'Ocultar clave' : 'Mostrar clave'); i.focus(); try { i.setSelectionRange(p, p); } catch { }
+});
 function pintaEntrar() {
-  $('app').innerHTML = `<div class="entrar"><img src="logo.svg" alt=""><h1>OviControl</h1><p>Registro y control de borregos</p><form id="ent" style="display:contents" novalidate><label class="c">Usuario<input id="u" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" value="${H(ses?.usuario || (DEMO ? 'jonathan' : ''))}"></label><label class="c">Clave<input id="p" name="password" type="password" autocomplete="current-password"></label><div class="err" id="err" role="alert" hidden></div><button class="b y" style="font-size:18px;min-height:52px">Entrar</button></form><p style="margin-top:auto;font-size:15px">${DEMO ? 'Versión de prueba: toca Entrar, sin clave.' : ses?.vencida ? 'Tu sesión venció. Lo que anotaste sigue guardado en este celular.' : 'Cada persona entra con su propio usuario, para saber quién anotó cada cosa.'}</p></div>`;
+  $('app').innerHTML = `<div class="entrar"><img src="logo.svg" alt=""><h1>OviControl</h1><p>Registro y control de borregos</p><form id="ent" style="display:contents" novalidate><label class="c">Usuario<input id="u" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" value="${H(ses?.usuario || (DEMO ? 'jonathan' : ''))}"></label><label class="c">Clave${cclave('id="p" name="password" autocomplete="current-password"')}</label><div class="err" id="err" role="alert" hidden></div><button class="b y" style="font-size:18px;min-height:52px">Entrar</button></form><p style="margin-top:auto;font-size:15px">${DEMO ? 'Versión de prueba: toca Entrar, sin clave.' : ses?.vencida ? 'Tu sesión venció. Lo que anotaste sigue guardado en este celular.' : 'Cada persona entra con su propio usuario, para saber quién anotó cada cosa.'}</p></div>`;
 }
 async function calendario(t, f) {
   // El iPhone abre el evento desde el motor; en modo de prueba o sin señal se arma aquí mismo
@@ -338,7 +345,7 @@ async function entrega(blob, nom, t) {
 /* ---------- Toques ---------- */
 document.addEventListener('submit', async e => {
   e.preventDefault(); if (e.target.id === 'fm') return guardaForm();
-  if (e.target.id === 'ent') { const b = e.target.querySelector('button'); b.disabled = true; b.textContent = 'Entrando…'; const r = await entrar($('u').value, $('p').value); if (r) { mal(r); b.disabled = false; b.textContent = 'Entrar'; } else raiz('inicio'); }
+  if (e.target.id === 'ent') { const b = e.target.querySelector('.b'); b.disabled = true; b.textContent = 'Entrando…'; const r = await entrar($('u').value, $('p').value); if (r) { mal(r); b.disabled = false; b.textContent = 'Entrar'; } else raiz('inicio'); }
 });
 document.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b || b.closest('dialog') || b.closest('#ent')) return; const d = b.dataset; if (b.closest('#fm')) e.preventDefault();
@@ -372,7 +379,7 @@ document.addEventListener('click', async e => {
 });
 async function cambiaClave() {
   if (DEMO) return aviso('En la versión de prueba no hay claves.'); const v = {}; $('dlg').oninput = e => v[e.target.name] = e.target.value;
-  const r = await pide('<h2>Cambiar mi clave</h2><label class="c">Clave actual<input name="a" type="password" autocomplete="current-password"></label><label class="c">Clave nueva<input name="n" type="password" autocomplete="new-password"><small>Mínimo 8 caracteres</small></label>', [['Cambiar', true], ['Cancelar', null, 's']]); $('dlg').oninput = null; if (!r) return;
+  const r = await pide('<h2>Cambiar mi clave</h2><label class="c">Clave actual' + cclave('name="a" autocomplete="current-password"') + '</label><label class="c">Clave nueva' + cclave('name="n" autocomplete="new-password"') + '<small>Mínimo 8 caracteres</small></label>', [['Cambiar', true], ['Cancelar', null, 's']]); $('dlg').oninput = null; if (!r) return;
   if ((v.n || '').length < 8) return aviso('La clave nueva debe tener al menos 8 caracteres.');
   try { const x = await api('clave', { actual: v.a, nueva: v.n }); if (!x.ok) return aviso('La clave actual no es correcta.'); ses.token = x.token; await persiste(); aviso('Clave cambiada.'); } catch { aviso('No se pudo conectar. Tu clave no cambió.'); }
 }
