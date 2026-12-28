@@ -28,18 +28,17 @@ const sincTxt = () => DEMO ? 'Modo de prueba: nada sale de este celular.' : sinc
 const P = {
   inicio() {
     const L = pendientes(7), n = nuevos(), r = repetidos(), t = activos(), L2 = actividad(4);
-    return cab('Hola, ' + ses.nombre, pl(t.length, 'animal', 'animales') + ' en el rebaño') + `<main><div id="estado">${estadoTxt()}</div>
+    return `<header class="fila"><div><h1>Hola, ${H(ses.nombre)}</h1><div class="sub">${pl(t.length, 'animal', 'animales')} en el rebaño</div></div><button class="yo" data-a="menu" aria-label="Mi cuenta">${H(ses.nombre.trim()[0] || '?').toUpperCase()}</button></header>` + `<main><div id="estado">${estadoTxt()}</div>
     ${DEMO ? '<div class="caja y"><b>Versión de prueba.</b> Los datos son de ejemplo. Puedes anotar y borrar lo que quieras.</div>' : ''}
     ${r.length ? `<div class="caja rj"><b>Arete repetido:</b> ${H(r.join(', '))}. Corrige el número en uno de los animales.</div>` : ''}
     ${n ? `<button class="b y" data-ir="actividad">${pl(n, 'registro nuevo', 'registros nuevos')} de la otra persona</button>` : ''}
-    ${t.length ? `<h2>Pendientes de la semana</h2><div class="li">${L.slice(0, 6).map(filaPend).join('') || '<div>No hay nada pendiente esta semana.</div>'}</div><button class="b s" data-ir="pendientes">Ver todos los pendientes</button>` : vacio('<h2>Empieza con el primer animal</h2><p>Registra el arete, la foto y el peso. Lo que falte se llena después.</p>', '<button class="b" data-form="alta">Registrar animal</button>')}
+    ${t.length ? `<div class="r2"><button class="b" data-ir="buscar">Anotar</button><button class="b" data-form="alta">Registrar animal</button></div><h2>Pendientes de la semana</h2><div class="li">${L.slice(0, 6).map(filaPend).join('') || '<div>No hay nada pendiente esta semana.</div>'}</div><button class="b s" data-ir="pendientes">Ver todos los pendientes</button>` : vacio('<h2>Empieza con el primer animal</h2><p>Registra el arete, la foto y el peso. Lo que falte se llena después.</p>', '<button class="b" data-form="alta">Registrar animal</button>')}
     <div class="r2"><button class="caja y b" data-ir="borregas" style="display:block;text-align:left"><span class="g" style="font-size:21px">Borregas</span><br><span style="font-weight:400;font-size:14px">${pl(activos('borrega').length, 'hembra', 'hembras')}</span></button>
     <button class="caja y b" data-ir="borregos" style="display:block;text-align:left"><span class="g" style="font-size:21px">Borregos</span><br><span style="font-weight:400;font-size:14px">${activos('engorda').length} en engorda, ${pl(activos('semental').length, 'semental', 'sementales')}</span></button>
     <button class="b s" data-ir="crias" style="display:block;text-align:left"><span class="g" style="font-size:21px">Crías y destetes</span><br><span style="font-weight:400;font-size:14px">${pl(activos('cria').length, 'cría', 'crías')}</span></button>
     <button class="b s" data-ir="dinero" style="display:block;text-align:left"><span class="g" style="font-size:21px">Gastos y ventas</span><br><span style="font-weight:400;font-size:14px">${MESL[+hoy().slice(5, 7) - 1].replace(/^./, m => m.toUpperCase())}</span></button></div>
-    <div class="r2"><button class="b" data-ir="buscar">Anotar</button><button class="b" data-form="alta">Registrar animal</button></div>
     ${L2.length ? `<h2>Actividad reciente</h2><div class="li">${L2.map(filaAct).join('')}</div><button class="b s" data-ir="actividad">Ver toda la actividad</button>` : ''}
-    <button class="b s" data-ir="ajustes">Ajustes</button></main>` + nav('inicio');
+    <button class="b s linea" data-ir="ajustes">Manejo del rebaño</button></main>` + nav('inicio');
   },
   pendientes() {
     const L = pendientes(60);
@@ -126,7 +125,7 @@ const P = {
     const op = (k, t, s) => `<label class="o"><input type="radio" name="para" value="${k}" ${o.para === k ? 'checked' : ''}><span><b>${t}</b><small>${s}</small></span></label>`;
     return cab('Ficha en PDF', H(nombre(a)), 1) + `<main><h2>¿Para quién es?</h2>${op('completa', 'Completa', 'Todo, con costos y notas')}${op('veterinario', 'Veterinario', 'Enfermedades, dosis y fotos de la lesión')}${op('comprador', 'Comprador', 'Fotos, pesos, partos y salud. Sin costos ni notas')}
     <div class="k">Periodo</div>${chips('per', [['todo', 'Todo'], ['anio', 'Último año'], ['mes', 'Último mes']], o.per)}
-    <div>${o.para === 'comprador' ? (siem ? '<p class="nota">Lleva las enfermedades siempre. Se cambia en Ajustes.</p>' : `<label class="v"><input type="checkbox" data-op="enf" ${o.enf ? 'checked' : ''}>Incluir enfermedades</label>`) : ''}${o.para === 'veterinario' ? `<label class="v"><input type="checkbox" data-op="notas" ${o.notas ? 'checked' : ''}>Incluir notas internas</label>` : ''}<label class="v"><input type="checkbox" data-op="fotos" ${o.fotos ? 'checked' : ''}>Incluir avance en fotos</label></div>
+    <div>${o.para === 'comprador' ? (siem ? '<p class="nota">Lleva las enfermedades siempre. Se cambia en Manejo del rebaño.</p>' : `<label class="v"><input type="checkbox" data-op="enf" ${o.enf ? 'checked' : ''}>Incluir enfermedades</label>`) : ''}${o.para === 'veterinario' ? `<label class="v"><input type="checkbox" data-op="notas" ${o.notas ? 'checked' : ''}>Incluir notas internas</label>` : ''}<label class="v"><input type="checkbox" data-op="fotos" ${o.fotos ? 'checked' : ''}>Incluir avance en fotos</label></div>
     <button class="b" data-a="pdf">Generar PDF</button></main>`;
   },
   bajas() {
@@ -134,13 +133,38 @@ const P = {
     return cab('Vendidos y bajas', 'Su historial no se borra', 1) + `<main><div class="li">${L.map(a => `<button data-an="${a.id}"><span><b>${H(nombre(a))}</b><span class="d">${a.estado === 'vendido' ? 'Vendido' : 'Baja'}</span></span><span class="f">${fe(a.salida)}</span></button>`).join('') || '<div>No hay ninguno.</div>'}</div></main>` + nav('borregos');
   },
   ajustes() {
-    const a = aj(), c = (k, t, s) => `<label class="c">${t}<input inputmode="numeric" data-aj="${k}" value="${H(a[k])}"><small>${s}</small></label>`;
-    return cab('Ajustes', H(ses.nombre) + ', administrador', 1) + `<main><div class="caja" id="sincr">${sincTxt()}</div><button class="b s" data-a="sinc">Sincronizar ahora</button>
-    <h2>Recordatorios, en días</h2>${c('gestacion', 'Duración de la preñez', 'Lo normal es 150')}${c('vacuna', 'Vacuna antes del parto', 'Días antes de parir. Confírmalo con el veterinario')}${c('lugar', 'Preparar el lugar', 'Días antes de parir')}${c('arete', 'Aretar a las crías', 'Días de nacidas')}<div class="r2">${c('destMin', 'Destete, desde', 'Días de nacidas')}${c('destMax', 'Destete, hasta', 'Después sale en rojo')}</div>
-    <h2>Ficha para el comprador</h2><label class="o"><input type="radio" name="comp" value="siempre" ${a.comprador === 'siempre' ? 'checked' : ''}><span><b>Mostrar siempre las enfermedades</b></span></label><label class="o"><input type="radio" name="comp" value="preguntar" ${a.comprador !== 'siempre' ? 'checked' : ''}><span><b>Decidirlo en cada venta</b></span></label><button class="b" data-a="guardaaj">Guardar ajustes</button>
-    <h2>Mi cuenta</h2><button class="b s" data-a="clave">Cambiar mi clave</button><button class="b x" data-a="salir">Cerrar sesión</button><p class="nota">OviControl 1.2</p></main>` + nav('inicio');
+    const a = aj(), d = n => pl(n, 'día', 'días'), r = (v, t, s) => `<button class="caja reng" data-ir="${v}"><span><span class="g">${t}</span>${s}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`;
+    return cab('Manejo del rebaño', 'Recordatorios y ficha para el comprador', 1) + `<main><div class="caja y" style="font-size:15px"><b>Estos cambios aplican para todos los usuarios.</b></div>
+    ${r('ajparto', 'Preñez y parto', `Preñez de ${d(a.gestacion)}<br>Vacuna ${d(a.vacuna)} antes<br>Preparar el lugar ${d(a.lugar)} antes`)}${r('ajcrias', 'Crías', `Aretar a los ${d(a.arete)}<br>Destete de ${a.destMin} a ${d(a.destMax)}`)}${r('ajficha', 'Ficha para el comprador', a.comprador === 'siempre' ? 'Muestra siempre las enfermedades' : 'Las enfermedades se deciden en cada venta')}
+    <p class="nota"><span id="sincr">${sincTxt()}</span><br>OviControl 1.4</p></main>` + nav('inicio');
+  },
+  ajparto() {
+    return cab('Preñez y parto', 'Cuándo avisa la app', 1) + `<main>${cdias('gestacion', 'Duración de la preñez', 'Lo normal es 150')}${cdias('vacuna', 'Vacuna', 'Antes del parto. Confírmalo con el veterinario')}${cdias('lugar', 'Preparar el lugar', 'Antes del parto')}<div class="caja" id="ejemplo">${ejemplo(aj())}</div><button class="b" data-a="guardaaj">Guardar</button></main>` + nav('inicio');
+  },
+  ajcrias() {
+    return cab('Crías', 'Cuándo avisa la app', 1) + `<main>${cdias('arete', 'Poner arete', 'Días de nacida')}${cdias('destMin', 'Destete, desde', 'Aparece en Pendientes')}${cdias('destMax', 'Destete, hasta', 'Después sale en rojo')}<button class="b" data-a="guardaaj">Guardar</button></main>` + nav('inicio');
+  },
+  ajficha() {
+    const o = (v, t, s) => `<label class="o"><input type="radio" name="comp" value="${v}" ${(aj().comprador === 'siempre') === (v === 'siempre') ? 'checked' : ''}><span><b>${t}</b><small>${s}</small></span></label>`;
+    return cab('Ficha para el comprador', 'Qué ve quien compra un animal', 1) + `<main>${o('siempre', 'Mostrar siempre las enfermedades', 'Salen en todas las fichas para comprador')}${o('preguntar', 'Decidirlo en cada venta', 'Se elige al generar cada ficha')}<div class="caja">Si no se incluyen, la ficha dice: <b>“Historial médico no incluido; solicítelo al vendedor”</b>. Los costos y las notas nunca salen.</div><button class="b" data-a="guardaaj">Guardar</button></main>` + nav('inicio');
   }
 };
+const cdias = (k, t, s) => `<label class="dias"><span><b>${t}</b><small>${s}</small></span><input inputmode="numeric" data-aj="${k}" value="${H(aj()[k])}"><span>días</span></label>`;
+/** Ejemplo con la cruza de hoy; cambia al escribir. */
+function ejemplo(a) {
+  const n = k => { const x = num(a[k]); return Number.isInteger(x) && x > 0 && x < 400 ? x : NaN; }, g = n('gestacion'), v = n('vacuna'), l = n('lugar'); if ([g, v, l].some(Number.isNaN)) return 'Escribe los días con números enteros.';
+  const p = mas(hoy(), g); return `<b>Ejemplo:</b> si la cruza fuera hoy, ${fe(hoy(), 1)}, la vacuna saldría el ${fe(mas(p, -v))}, preparar el lugar el ${fe(mas(p, -l))} y el parto el ${fe(p)}.`;
+}
+function menuCuenta() {
+  const D1 = $('dlg'); D1.className = 'menu'; D1.oncancel = null;
+  D1.innerHTML = `<div class="quien"><b>${H(ses.nombre)}</b><small>Administrador</small></div><button data-m="clave">Cambiar mi clave</button><button data-m="salir" class="rojo">Cerrar sesión</button>`;
+  D1.onclick = e => { const m = e.target.dataset.m; if (e.target === D1 || m) { D1.onclick = null; D1.close(); } if (m === 'clave') cambiaClave(); if (m === 'salir') cierraSesion(); };
+  D1.showModal();
+}
+async function cierraSesion() {
+  if (sincro) await new Promise(r => setTimeout(r, 1500)); const n = pendientesSubir();
+  if (await seguro(n && !DEMO ? 'Hay ' + pl(n, 'registro', 'registros') + ' sin subir. Si cierras sesión SE PIERDEN. Mejor espera a tener señal.' : '¿Cerrar sesión en este celular?', n && !DEMO ? 'Cerrar y perderlos' : 'Cerrar sesión')) salir();
+}
 const filaAct = (x, antes) => { const n = typeof antes === 'string' && x.c > antes && x.por !== ses.nombre, e = x.an ? 'button' : 'div'; return `<${e} ${x.an ? `data-an="${H(x.an)}"` : ''}><span><b>${H(x.t)}</b>${n ? ' <span class="verde" style="font-weight:600">Nuevo</span>' : ''}<span class="d">${H(x.por || '')}, ${H(hora(x.c))}</span></span></${e}>`; };
 const filaPend = p => `<button data-an="${p.an.id}"><span><b class="${p.rojo ? 'rojo' : ''}">${H(nombre(p.an))}: ${H(p.t)}</b><span class="d">${H(p.sub)}</span></span><span class="f">${fe(p.fecha, 1)}</span></button>`;
 const accPend = p => { const f = (k, t, x = '') => `<button class="b m" data-form="${k}" data-id="${p.an.id}" ${x}>${t}</button>`, h = (a, t) => `<button class="b s m" data-pend="${a}" data-id="${p.ref?.id}">${t}</button>`, c = calBtn(nombre(p.an) + ': ' + p.t, p.fecha);
@@ -318,7 +342,7 @@ function pinta() {
   $('app').innerHTML = P[V.v]();
 }
 /** Llegaron datos de la otra persona: se repinta sin estorbar a quien está escribiendo. */
-function alLlegar() { if (V.v === 'form' || $('dlg').open || /INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName) || V.v === 'ajustes') { faltaPintar = true; return; } const y = scrollY; pinta(); scrollTo(0, y); }
+function alLlegar() { if (V.v === 'form' || $('dlg').open || /INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName) || /^aj./.test(V.v)) { faltaPintar = true; return; } const y = scrollY; pinta(); scrollTo(0, y); }
 const OJO = 'M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z';
 const cclave = at => `<span class="ojo"><input type="password" autocapitalize="none" autocorrect="off" spellcheck="false" ${at}><button type="button" data-ojo aria-label="Mostrar clave" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${OJO}"/><path class="raya" d="M4 4l16 16"/></svg></button></span>`;
 document.addEventListener('click', e => {
@@ -362,7 +386,7 @@ document.addEventListener('click', async e => {
     if (F && V.v === 'form') { const n = d.chip, i = +n.slice(2); if (/^cs\d/.test(n)) F.v.crias[i].sexo = d.v; else if (/^cv\d/.test(n)) F.v.crias[i].viva = d.v; else { F.v[n] = d.v; if (n === 'tipo' && d.v === 'cria' && !F.id) F.v.sinArete = true; } const y = scrollY; pintaForm(); scrollTo(0, y); }
     else { if (d.chip === 'per') V.o.per = d.v; else V[d.chip] = d.v; const y = scrollY; pinta(); scrollTo(0, y); } return;
   }
-  if (d.ver) { const D1 = $('dlg'), f = D.E[d.ver]; D1.className = 'ver'; D1.innerHTML = `<img src="${H(f.mini)}" alt="Foto del ${H(fe(f.fecha))}"><button class="b s m">Cerrar</button>`; D1.onclick = async z => { if (z.target.tagName === 'BUTTON') D1.close(); }; D1.oncancel = null; D1.showModal(); fotoGrande(d.ver).then(u => { const i = D1.querySelector('img'); if (D1.open && i) i.src = u; }).catch(() => { if (!DEMO) aviso('Sin señal: se ve la foto chica.'); }); return; }
+  if (d.ver) { const D1 = $('dlg'), f = D.E[d.ver]; D1.className = 'ver'; D1.innerHTML = `<img src="${H(f.mini)}" alt="Foto del ${H(fe(f.fecha))}"><button class="b s m">Cerrar</button><button class="b s m" data-borra>Borrar foto</button>`; D1.onclick = z => { if ('borra' in z.target.dataset) borraFoto(f); else if (z.target.tagName === 'BUTTON') D1.close(); }; D1.oncancel = null; D1.showModal(); fotoGrande(d.ver).then(u => { const i = D1.querySelector('img'); if (D1.open && i) i.src = u; }).catch(() => { if (!DEMO) aviso('Sin señal: se ve la foto chica.'); }); return; }
   switch (d.a) {
     case 'volver': if (F && F.toco && !await seguro('Lo que escribiste no se ha guardado. ¿Salir?', 'Salir sin guardar')) return; return volver();
     case 'guardar': return guardaForm(); case 'guardarotro': return guardaForm(true); case 'borrarev': return borraForm();
@@ -373,12 +397,21 @@ document.addEventListener('click', async e => {
     case 'excel': { const y = V.y || hoy().slice(0, 4), r = await pide('<h2>Descargar en Excel</h2><p>Animales, historial, pesos, gastos y ventas. Es una copia: lo que cambies en el Excel no regresa a la app.</p>', [['Solo ' + y, y], ['Todos los años', 'todo', 's'], ['Cancelar', null, 's']]); if (!r) return; try { const x = excel(r === 'todo' ? '' : r); entrega(x.blob, x.nom, 'Excel listo'); } catch (z) { console.error(z); aviso('No se pudo generar el Excel. Intenta otra vez.'); } return; }
     case 'visto': errSubir = ''; return pintaEstado();
     case 'sinc': return sincroniza(true);
-    case 'guardaaj': { const c = {}; for (const i of document.querySelectorAll('[data-aj]')) { const n = num(i.value); if (!Number.isInteger(n) || n < 1 || n > 400) { aviso('Revisa los días: van en números enteros.'); return i.focus(); } c[i.dataset.aj] = n; } if (c.destMax < c.destMin) return aviso('El destete "hasta" debe ser mayor que "desde".'); if (c.gestacion < 140 || c.gestacion > 160) return aviso('La preñez debe estar entre 140 y 160 días.'); c.comprador = document.querySelector('[name=comp]:checked').value; await guarda([['J', 'ajustes', { ...c, resumen: 'Ajustes de la app' }]]); aviso('Ajustes guardados.'); return volver(); }
-    case 'clave': return cambiaClave();
-    case 'salir': { if (sincro) await new Promise(r => setTimeout(r, 1500)); const n = pendientesSubir(); if (await seguro(n && !DEMO ? 'Hay ' + pl(n, 'registro', 'registros') + ' sin subir. Si cierras sesión SE PIERDEN. Mejor espera a tener señal.' : '¿Cerrar sesión en este celular?', n && !DEMO ? 'Cerrar y perderlos' : 'Cerrar sesión')) return salir(); return; }
+    case 'menu': return menuCuenta();
+    case 'guardaaj': {
+      const c = {}; for (const i of document.querySelectorAll('[data-aj]')) { const n = num(i.value); if (!Number.isInteger(n) || n < 1 || n > 400) { aviso('Revisa los días: van en números enteros.'); return i.focus(); } c[i.dataset.aj] = n; }
+      if (c.destMax < c.destMin) return aviso('El destete "hasta" debe ser mayor que "desde".'); if (c.gestacion < 140 || c.gestacion > 160) return aviso('La preñez debe estar entre 140 y 160 días.'); if (c.vacuna >= c.gestacion || c.lugar >= c.gestacion) return aviso('Los avisos deben caber dentro de la preñez.');
+      const o = document.querySelector('[name=comp]:checked'); if (o) c.comprador = o.value;
+      await guarda([['J', 'ajustes', { ...c, resumen: 'Ajustes de la app' }]]); aviso('Cambios guardados.'); return volver();
+    }
     case 'pdf': case 'pdfres': { b.disabled = true; const t = b.textContent; b.textContent = 'Generando…'; try { const r = d.a === 'pdf' ? await pdfFicha(an(V.id), V.o) : await pdfResumen(V.y || hoy().slice(0, 4)); entrega(r.blob, r.nom, 'PDF listo'); } catch (x) { console.error(x); aviso('No se pudo generar el PDF. Intenta otra vez.'); } b.disabled = false; b.textContent = t; }
   }
 });
+async function borraFoto(f) {
+  if (!await seguro('¿Borrar la foto del ' + fe(f.fecha) + '? Se quita para todos los usuarios.', 'Borrar foto')) return;
+  await guarda([['E', f.id, { borrado: true }]]); bd.quita('foto:' + f.id).catch(() => {});
+  if (V.v === 'fotos') { V = { v: 'fotos', id: V.id }; const y = scrollY; pinta(); scrollTo(0, y); } aviso('Foto borrada.');
+}
 async function cambiaClave() {
   if (DEMO) return aviso('En la versión de prueba no hay claves.'); const v = {}; $('dlg').oninput = e => v[e.target.name] = e.target.value;
   const r = await pide('<h2>Cambiar mi clave</h2><label class="c">Clave actual' + cclave('name="a" autocomplete="current-password"') + '</label><label class="c">Clave nueva' + cclave('name="n" autocomplete="new-password"') + '<small>Mínimo 8 caracteres</small></label>', [['Cambiar', true], ['Cancelar', null, 's']]); $('dlg').oninput = null; if (!r) return;
@@ -387,6 +420,7 @@ async function cambiaClave() {
 }
 document.addEventListener('input', e => {
   const t = e.target; if (t.id === 'q') { V.q = t.value; $('lista').innerHTML = listaB(); return; }
+  if (t.dataset.aj && $('ejemplo')) { $('ejemplo').innerHTML = ejemplo(Object.fromEntries([...document.querySelectorAll('[data-aj]')].map(i => [i.dataset.aj, i.value]))); return; }
   if (!F || V.v !== 'form' || !t.closest('#fm')) return; F.toco = true;
   if (t.dataset.cria) { F.v.crias[t.dataset.cria].kg = t.value; return; } if (!t.name) return;
   F.v[t.name] = t.type === 'checkbox' ? t.checked : t.value;
@@ -403,7 +437,7 @@ document.addEventListener('change', async e => {
   if (d.foto) { V[d.foto] = +t.value; re(); } if ('mes' in d) { V.m = t.value; re(); } if ('anio' in d) { V.y = t.value; re(); } if ('peso' in d) { V.a = t.value; re(); }
   if (t.name === 'para') { V.o.para = t.value; re(); } if (d.op) V.o[d.op] = t.checked;
 });
-document.addEventListener('focusout', () => setTimeout(() => { if (faltaPintar && V.v !== 'form' && V.v !== 'ajustes' && !$('dlg').open && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName)) alLlegar(); }, 50));
+document.addEventListener('focusout', () => setTimeout(() => { if (faltaPintar && V.v !== 'form' && !/^aj./.test(V.v) && !$('dlg').open && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName)) alLlegar(); }, 50));
 
 (async () => {
   try { await carga(); } catch (e) { console.error(e); }
