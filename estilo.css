@@ -16,7 +16,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 header{background:var(--v);color:#fff;padding:calc(20px + env(safe-area-inset-top)) 20px 18px}
 header.c{padding-top:calc(6px + env(safe-area-inset-top))}
 header .sub{margin-top:4px;color:#DCE8DD}
-header .volver{background:none;border:0;color:#fff;font-weight:600;min-height:44px;padding:0 12px 0 0}
+header .volver{background:none;border:0;color:#fff;font-weight:600;min-height:44px;padding:0 12px 0 0;display:flex;align-items:center;gap:7px}header .volver svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 main{padding:18px 20px calc(96px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:15px;flex:1}
 main.f{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 nav{position:fixed;inset:auto 0 0;display:flex;max-width:640px;margin:auto;background:#fff;border-top:1px solid var(--l);padding:4px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}
