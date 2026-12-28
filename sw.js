@@ -1,5 +1,5 @@
 // OviControl: guarda una copia de la app para abrirla sin señal. Sube el número al publicar cambios.
-const CACHE = 'ovicontrol-v2';
+const CACHE = 'ovicontrol-v3';
 const ARCHIVOS = ['./', './index.html', './estilo.css', './config.js', './util.js', './datos.js', './demo.js', './logica.js', './pdf.js', './excel.js', './pantallas.js', './libs/jspdf.min.js', './logo.svg', './manifest.webmanifest', './icon-192.png', './apple-touch-icon.png', './fuentes/barlow-400.woff2', './fuentes/barlow-500.woff2', './fuentes/barlow-600.woff2', './fuentes/barlow-sc-700.woff2'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('ovicontrol-') && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
